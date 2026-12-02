@@ -44,7 +44,7 @@ flowchart LR
 
 ## 1. Install the toolchain
 
-You need Go 1.26 or newer, a C++17 compiler, CMake 3.14 or newer, make and git. CI builds and tests
+You need Go 1.27.3 or newer, a C++17 compiler, CMake 3.14 or newer, make and git. CI builds and tests
 on Linux and macOS.
 
 **Ubuntu or Debian**
@@ -56,7 +56,7 @@ sudo apt-get install -y build-essential cmake git
 
 `build-essential` brings GCC, make, and the OpenMP runtime (libgomp) that llama.cpp uses for its
 CPU threads. Install Go from [go.dev/dl](https://go.dev/dl/): distribution packages often lag
-behind 1.26.
+behind the required Go version.
 
 **macOS**
 
@@ -74,7 +74,7 @@ does not test them.
 Check what you have:
 
 ```bash
-go version      # go1.26 or newer
+go version      # go1.27.3 or newer
 cmake --version # 3.14 or newer
 ```
 
@@ -472,7 +472,7 @@ A multi-stage build compiles the library and your program in a Go image, then co
 binary into a slim runtime image. Put this `Dockerfile` in your module's root:
 
 ```dockerfile
-FROM golang:1.26-trixie AS build
+FROM golang:1.27.4-trixie AS build
 RUN apt-get update \
  && apt-get install -y --no-install-recommends cmake \
  && rm -rf /var/lib/apt/lists/*
@@ -520,7 +520,7 @@ ENTRYPOINT ["/usr/local/bin/app"]
 For NVIDIA GPUs, the same layout works with a CUDA base image:
 
 - Build from `nvidia/cuda:13.5.0-devel-ubuntu24.04`, and install `build-essential`, CMake, git and
-  Go 1.26 or newer in it.
+  Go 1.27.3 or newer in it.
 - `docker build` cannot see a GPU, so name the GPU architectures to compile for:
   `CMAKE_ARGS="-DGGML_NATIVE=OFF -DCMAKE_CUDA_ARCHITECTURES=<arch>" make BUILD_TYPE=cublas libbinding.a`.
   `<arch>` is the GPU's compute capability without the dot, for example `86`. Write several as
@@ -546,7 +546,7 @@ layout as a Docker image, uses the runtime image, or runs it on a GPU.
 |---|---|---|
 | The linker cannot find `/path/to/checkout/libbinding.a` | `libbinding.a` was not built, or the `replace` path does not lead to the checkout you built. | Run `make libbinding.a` in the checkout. `go list -m -f '{{.Dir}}' github.com/AshkanYarmoradi/go-llama.cpp` prints the directory Go uses. |
 | `llama.cpp/` is empty, or CMake says the source directory does not contain `CMakeLists.txt` | The clone missed the submodule. | `git submodule update --init`, then `make libbinding.a`. |
-| `requires go >= 1.26.0 (running go 1.2x; GOTOOLCHAIN=local)` | Your Go is older and automatic toolchain downloads are off (`GOTOOLCHAIN=local`). | Install Go 1.26 or newer, or allow `GOTOOLCHAIN=auto`. |
+| `requires go >= 1.27.3 (running go 1.2x; GOTOOLCHAIN=local)` | Your Go is older and automatic toolchain downloads are off (`GOTOOLCHAIN=local`). | Install Go 1.27.3 or newer, or allow `GOTOOLCHAIN=auto`. |
 | `failed loading model "..."` | Wrong path; not a GGUF file; an old GGML `.bin` or a GGUF version 1 file; a truncated download; or an architecture newer than the pinned llama.cpp. | Read the llama.cpp log just above the error. Download the file again, or pick a newer conversion. |
 | `inference failed` | The prompt is longer than the context minus 4 tokens, the abort callback fired, the context was too small to shift, a `WithGrammar` grammar did not parse, a decode failed, or llama.cpp raised an exception. | Read the log on stderr, or your `SetLogHandler`. Raise `SetContext` or shorten the prompt. If you set an abort callback, check `ctx.Err()`. |
 | `Decode` returns -1 in your own loop | The batch holds more tokens than `ContextParams().NBatch`, a token id outside the vocabulary, or a sequence id the context does not hold. | Feed long prompts in several batches, or load with a larger `SetNBatch` and `SetContext`. Keep sequence ids below `ContextParams().NSeqMax`. |

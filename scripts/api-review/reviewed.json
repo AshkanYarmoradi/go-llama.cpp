@@ -1133,8 +1133,9 @@
       "decision": "baseline"
     },
     "struct llama_model_quantize_params": {
-      "declaration": "typedef struct llama_model_quantize_params { int32_t nthread ; enum llama_ftype ftype ; enum ggml_type output_tensor_type ; enum ggml_type token_embedding_type ; bool allow_requantize ; bool quantize_output_tensor ; bool only_copy ; bool pure ; bool keep_split ; bool dry_run ; const struct llama_model_imatrix_data * imatrix ; const struct llama_model_kv_override * kv_overrides ; const struct llama_model_tensor_override * tt_overrides ; const int32_t * prune_layers ; size_t max_buf_size ; } llama_model_quantize_params ;",
-      "decision": "baseline"
+      "declaration": "typedef struct llama_model_quantize_params { int32_t nthread ; enum llama_ftype ftype ; enum ggml_type output_tensor_type ; enum ggml_type token_embedding_type ; bool allow_requantize ; bool quantize_output_tensor ; bool only_copy ; bool pure ; bool keep_split ; bool dry_run ; const struct llama_model_imatrix_data * imatrix ; const struct llama_model_kv_override * kv_overrides ; const struct llama_model_tensor_override * tt_overrides ; const int32_t * prune_layers ; size_t max_buf_size ; const struct llama_model_imatrix_data * activations ; const struct llama_model_imatrix_data * statistics ; const char * const * stats_schema ; float target_bpw ; int64_t target_size ; const char * state_file ; const enum ggml_type * target_exclude ; ggml_abort_callback abort_callback ; void * abort_callback_data ; } llama_model_quantize_params ;",
+      "decision": "supported",
+      "reason": "QuantizeWithNativeParams forwards the pinned engine struct, including activation and statistics inputs, target budgets, checkpoints, type exclusions and the native abort callback. Quantize and QuantizeDryRun use engine defaults for the new fields."
     },
     "struct llama_model_tensor_buft_override": {
       "declaration": "struct llama_model_tensor_buft_override { const char * pattern ; ggml_backend_buffer_type_t buft ; } ;",

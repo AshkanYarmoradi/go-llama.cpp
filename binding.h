@@ -363,6 +363,7 @@ int quantize_model(const char* fname_in, const char* fname_out, int ftype, int n
                    bool allow_requantize, bool quantize_output_tensor,
                    bool pure, bool keep_split);
 int quantize_model_dry_run(const char* fname_in, int ftype, int nthread);
+int quantize_model_native(const char* fname_in, const char* fname_out, const void* native_params);
 bool save_model_to_file(void* state_ptr, const char* path);
 int build_split_path(char* buf, int buf_size, const char* prefix, int split_no, int split_count);
 int build_split_prefix(char* buf, int buf_size, const char* split_path, int split_no, int split_count);

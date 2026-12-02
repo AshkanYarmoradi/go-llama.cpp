@@ -1350,10 +1350,12 @@ how much is 2+2?
 		})
 
 		It("reports an error for an unreadable quantization input", func() {
-			err := Quantize(filepath.Join(GinkgoT().TempDir(), "missing.gguf"),
-				filepath.Join(GinkgoT().TempDir(), "out.gguf"),
-				QuantizeOptions{FileType: 2})
-			Expect(err).To(HaveOccurred())
+			dir := GinkgoT().TempDir()
+			in := filepath.Join(dir, "missing.gguf")
+			out := filepath.Join(dir, "out.gguf")
+			Expect(Quantize(in, out, QuantizeOptions{FileType: 2})).To(HaveOccurred())
+			Expect(QuantizeWithNativeParams(in, out, nil)).To(HaveOccurred())
+			Expect(out).NotTo(BeAnExistingFile())
 		})
 
 		It("aborts a decode from the callback", func() {

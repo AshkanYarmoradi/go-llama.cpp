@@ -4,7 +4,7 @@ Thanks for helping keep these bindings current with llama.cpp.
 
 ## Getting set up
 
-You need Go 1.26 or newer, a C++17 compiler, CMake and make.
+You need Go 1.27.3 or newer, a C++17 compiler, CMake and make.
 
 ```bash
 git clone --recurse-submodules https://github.com/AshkanYarmoradi/go-llama.cpp
@@ -241,7 +241,7 @@ a model that lacks the feature.
 
 | Workflow | Jobs | Runs on | Checks |
 |---|---|---|---|
-| CI (`test.yaml`) | `ubuntu-latest`, `macOS-latest`, `macOS-metal-latest`, each with Go 1.26.x and the latest stable Go | every PR, pushes to `main`, tags | `make test`: Linux CPU, macOS with `CMAKE_ARGS="-DGGML_METAL=OFF"`, and macOS with `BUILD_TYPE=metal` |
+| CI (`test.yaml`) | `ubuntu-latest`, `macOS-latest`, `macOS-metal-latest`, each with Go 1.27.3 and the latest stable Go | every PR, pushes to `main`, tags | `make test`: Linux CPU, macOS with `CMAKE_ARGS="-DGGML_METAL=OFF"`, and macOS with `BUILD_TYPE=metal` |
 | Lint (`lint.yaml`) | `Go`, `C++` | every PR, pushes to `main`, tags | the commands under [Before you push](#before-you-push) |
 | GPU builds (`build-gpu.yaml`) | `ubuntu-cuda-build`, `ubuntu-vulkan-build` | every PR, pushes to `main`, tags | `make BUILD_TYPE=cublas` (in the `nvidia/cuda` image) and `BUILD_TYPE=vulkan` build; the backend's objects are in `libbinding.a` and none defines `main()`; the test binary and the example link and depend on the backend's libraries |
 | GPU tests (`test-gpu.yaml`) | `ubuntu-cuda` | started by hand, a PR labelled `gpu`, or a push to `main` or a tag once the repository variable `GPU_RUNNER` is `true` | `make GPU_TESTS=true BUILD_TYPE=cublas test` on a self-hosted NVIDIA runner, which fails unless CUDA found a device and layers were offloaded to it |

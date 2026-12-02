@@ -1354,6 +1354,8 @@ needs no loaded model. `FileTypeName` turns a value into llama.cpp's name for it
 - `QuantizeDryRun(in, fileType, threads)` computes the result's size without writing it, and
   reports the sizes only through llama.cpp's log. Capture them with a
   [log handler](#route-llamacpp-logs-into-slog).
+- `QuantizeWithNativeParams` accepts the pinned engine's native parameter struct for adaptive
+  quantization budgets, calibration data, checkpointing, and cancellation.
 - For a model split into shards, pass the `-00001-of-0000N.gguf` file to `llama.New`; use
   `NewFromSplits` when the shards are named some other way.
 

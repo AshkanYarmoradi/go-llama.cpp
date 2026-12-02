@@ -12,7 +12,7 @@ every pull request.
 The separate [API review gate](../CONTRIBUTING.md#reviewing-llamacpp-api-changes)
 blocks unreviewed changes to public declarations, including fields and enums.
 This coverage page measures function usage, not review approval or full Go exposure.
-Last regenerated against llama.cpp [`d92ea9b`](https://github.com/ggml-org/llama.cpp/commit/d92ea9bb126ab957849dd0c0f1f881a64de7dc86), committed 2026-11-17.
+Last regenerated against llama.cpp [`94be107`](https://github.com/ggml-org/llama.cpp/commit/94be107ac2f2069d8751950487fa7c117242111f), committed 2026-12-01.
 
 |  |  |
 |---|---|

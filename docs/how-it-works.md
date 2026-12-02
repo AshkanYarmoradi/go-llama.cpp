@@ -616,7 +616,7 @@ pull request and every push to `main` runs it in the CI workflow on:
 - macOS, CPU only, with `-DGGML_METAL=OFF` (`macOS-latest`);
 - macOS, Metal, with the specs loading 0 GPU layers (`macOS-metal-latest`);
 
-each with Go 1.26.x and the latest stable Go. The GPU builds workflow
+each with Go 1.27.3 and the latest stable Go. The GPU builds workflow
 compiles and links the CUDA and Vulkan builds (`ubuntu-cuda-build` and
 `ubuntu-vulkan-build`; see [Backends](#backends)), and the opt-in GPU tests
 workflow runs the `gpu` specs on a self-hosted NVIDIA runner. Lint runs

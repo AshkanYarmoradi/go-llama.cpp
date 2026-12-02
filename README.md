@@ -64,7 +64,7 @@ To run it you need the compiled engine and a model file. The next section gets y
 
 | Requirement | |
 |---|---|
-| Go | 1.26 or newer |
+| Go | 1.27.3 or newer |
 | C++ compiler | GCC on Linux; Clang or Apple Clang on macOS, with C++17 |
 | CMake | 3.14 or newer; the CUDA, ROCm and Vulkan builds need a newer one |
 | OS | Linux or macOS. Windows is not supported; WSL2 will probably work but is not tested. |
@@ -284,7 +284,7 @@ Every pull request and every push to `main` runs:
 
 | Workflow | Where | What it proves |
 |---|---|---|
-| CI | Ubuntu (CPU), macOS on Apple Silicon (CPU only), macOS (Metal build); each on Go 1.26.x and the latest stable Go | Builds the pinned llama.cpp, downloads CodeLlama-7B-Instruct Q2_K and runs the [Ginkgo suite](llama_test.go) against it |
+| CI | Ubuntu (CPU), macOS on Apple Silicon (CPU only), macOS (Metal build), each on Go 1.27.3 and the latest stable Go | Builds the pinned llama.cpp, downloads CodeLlama-7B-Instruct Q2_K and runs the [Ginkgo suite](llama_test.go) against it |
 | Lint | Ubuntu | `gofmt`; `go vet` with no build tag and with each backend tag (`cublas`, `hipblas`, `vulkan`, `openblas`, `blis`), which compiles every Example; the `go mod tidy` check; a compile check of binding.cpp; [check-binding-symbols.sh](scripts/check-binding-symbols.sh); a required [upstream API review](CONTRIBUTING.md#reviewing-llamacpp-api-changes); an engine-coverage freshness warning |
 | GPU builds | GPU-less hosted Ubuntu runners: `ubuntu-cuda-build`, in NVIDIA's `nvidia/cuda` devel image, and `ubuntu-vulkan-build` | `BUILD_TYPE=cublas` and `BUILD_TYPE=vulkan` compile, `libbinding.a` holds the backend's objects, and the test binary and the example link against the backend's libraries. No model runs. |
 
@@ -575,7 +575,7 @@ anything else returns an error.
 ### Logs and model files
 
 `SetLogHandler` · `LogHandlerInstalled` · `LogLevel` (`LogLevelNone` … `LogLevelCont`) ·
-`Quantize` (with `QuantizeOptions`) · `QuantizeDryRun` · `SaveModel` · `SplitPath` · `SplitPrefix` ·
+`Quantize` (with `QuantizeOptions`) · `QuantizeDryRun` · `QuantizeWithNativeParams` · `SaveModel` · `SplitPath` · `SplitPrefix` ·
 `LoadMode` · `ParseLoadMode` · `PoolingType`
 
 ### Package level
