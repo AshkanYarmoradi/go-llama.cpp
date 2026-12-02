@@ -71,6 +71,27 @@ func (l *LLama) ApplyLoRAFromNativeFile(file unsafe.Pointer, scale float32) erro
 	return nil
 }
 
+// QuantizeWithNativeParams quantizes a GGUF using the full llama.cpp parameter
+// struct, including adaptive size or bits-per-weight targets, calibration data,
+// checkpointing, and cancellation. Pass a native llama_model_quantize_params*
+// initialized with llama_model_quantize_default_params() from the pinned
+// llama.cpp header. A nil pointer uses engine defaults.
+//
+// The struct, any buffers it references, and any callback data must be C-owned
+// and remain valid until the call returns. An empty out path is valid in dry-run
+// mode. If checkpointing is enabled, llama.cpp may still write its state file.
+func QuantizeWithNativeParams(in, out string, params unsafe.Pointer) error {
+	cIn := C.CString(in)
+	defer C.free(unsafe.Pointer(cIn))
+	cOut := C.CString(out)
+	defer C.free(unsafe.Pointer(cOut))
+
+	if ret := int(C.quantize_model_native(cIn, cOut, params)); ret != 0 {
+		return fmt.Errorf("llama: failed to quantize %q to %q (%d)", in, out, ret)
+	}
+	return nil
+}
+
 // AttachNativeThreadpool installs native ggml_threadpool_t handles. They
 // must remain alive until detached or the context is freed. The caller owns
 // both pools; batchThreadpool may be nil.

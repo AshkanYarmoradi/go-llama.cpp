@@ -37,7 +37,7 @@ Last reviewed 2026-10-07.
 | Windows | any | Not supported by the Makefile |
 
 Every pull request and every push to `main` runs the real-model jobs of the
-CI workflow, on Go 1.26.x and on the latest stable Go, and the two jobs of the
+CI workflow, on Go 1.27.3 and on the latest stable Go, and the two jobs of the
 GPU builds workflow. The real-model jobs load one model,
 CodeLlama-7B-Instruct at Q2_K. Other architectures go through the same engine
 code, but this repository does not test them, so smoke-test your own model

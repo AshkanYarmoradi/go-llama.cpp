@@ -3007,6 +3007,24 @@ int quantize_model_dry_run(const char* fname_in, int ftype, int nthread) {
     return (int) llama_model_quantize(fname_in, fname_in, &params);
 }
 
+int quantize_model_native(const char* fname_in, const char* fname_out, const void* native_params) {
+    const auto* params = static_cast<const llama_model_quantize_params*>(native_params);
+    const auto defaults = llama_model_quantize_default_params();
+    if (params == nullptr) {
+        params = &defaults;
+    }
+    if (fname_in == nullptr || fname_in[0] == '\0') {
+        return 1;
+    }
+    if (fname_out == nullptr || fname_out[0] == '\0') {
+        if (!params->dry_run) {
+            return 1;
+        }
+        fname_out = fname_in;
+    }
+    return (int) llama_model_quantize(fname_in, fname_out, params);
+}
+
 // Returns true only when the file was actually produced.
 //
 // llama_model_save_to_file is void and does not report a failed write: when the

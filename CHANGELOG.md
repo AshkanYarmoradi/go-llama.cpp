@@ -14,6 +14,8 @@ than numbered, so entries are not yet grouped by release. Each one below is on
 
 ### Added
 
+- `QuantizeWithNativeParams` exposes the full llama.cpp quantization parameter
+  struct to callers that configure the engine through C interop.
 - **Complete live llama.cpp function coverage.** The remaining live APIs are
   now exposed, including context-bound extended batches, TTS metadata arrays,
   DFlash/NextN and device embedding rows, native model and adapter file

@@ -49,8 +49,10 @@ jobs:
       # the REST API, which cannot fetch the llama.cpp submodule.
       - name: Dependencies
         run: |
-          apt-get update
-          apt-get install -y --no-install-recommends build-essential cmake git ca-certificates
+          # The hosted runner can time out on the image's HTTP Ubuntu mirrors.
+          sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          apt-get -o Acquire::Retries=3 -o APT::Update::Error-Mode=any update
+          apt-get -o Acquire::Retries=3 install -y --no-install-recommends build-essential cmake git ca-certificates
 
       - name: Clone
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -64,7 +66,7 @@ jobs:
         run: git config --global --add safe.directory '*'
 
       - name: Setup Go
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
 
@@ -134,7 +136,7 @@ jobs:
           sudo apt-get install -y build-essential libvulkan-dev glslc spirv-headers
 
       - name: Setup Go
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
 

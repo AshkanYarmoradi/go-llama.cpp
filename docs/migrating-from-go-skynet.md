@@ -13,7 +13,7 @@ program still does what you expect.
 ## TL;DR
 
 1. Change the import path and your `replace` directive ([Step 1](#step-1-switch-the-module)).
-2. Build `libbinding.a` from a fresh clone. You need Go 1.26+, a C++17
+2. Build `libbinding.a` from a fresh clone. You need Go 1.27.3 or newer, a C++17
    compiler and CMake ([Step 2](#step-2-rebuild-the-engine)).
 3. If `go build` fails, replace the six removed names
    ([Step 3](#step-3-fix-what-no-longer-compiles)).
@@ -154,7 +154,7 @@ go build ./...
 
 `go mod tidy` writes the requirement as
 `v0.0.0-00010101000000-000000000000`, the placeholder Go uses for a module
-replaced by a directory. It also raises your module's `go` line to `1.26.0`,
+replaced by a directory. It also raises your module's `go` line to `1.27.3`,
 because the fork requires it. If your build sets `LIBRARY_PATH` and
 `C_INCLUDE_PATH`, point them at the new checkout.
 
@@ -194,7 +194,7 @@ The engine is about three years newer, and the build changed with it:
 
 | | go-skynet | This fork |
 |---|---|---|
-| Go | 1.21 | 1.26 or newer |
+| Go | 1.21 | 1.27.3 or newer |
 | C++ standard | C++11 | C++17 |
 | Build | CMake, then individual object files copied from `build/` into `llama.cpp/` and archived | `make libbinding.a` runs one CMake build into `./build` and archives it |
 | Extra link flags | Accelerate on macOS | Metal, MetalKit, Foundation and Accelerate on macOS; `-lgomp` on Linux (libgomp ships with GCC) |
