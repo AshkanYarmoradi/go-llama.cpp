@@ -127,13 +127,11 @@ jobs:
         with:
           submodules: true
 
-      # What llama.cpp's docs/build.md lists for Debian/Ubuntu: the Vulkan
-      # headers and loader, the GLSL compiler the shaders are built with, and
-      # SPIRV-Headers.
+      # llama.cpp builds its pinned Shaderc with Python and needs the Vulkan loader and headers.
       - name: Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential libvulkan-dev glslc spirv-headers
+          sudo apt-get install -y build-essential libvulkan-dev python3
 
       - name: Setup Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
@@ -152,6 +150,8 @@ jobs:
             || { echo '::error::libbinding.a has no ggml-vulkan objects'; exit 1; }
           nm -A --defined-only libbinding.a > symbols.txt 2>/dev/null || true
           [ -s symbols.txt ] || { echo "::error::nm listed no symbols in libbinding.a"; exit 1; }
+          grep -qE ' T shaderc_compile_into_spv$' symbols.txt \
+            || { echo '::error::libbinding.a has no Shaderc implementation'; exit 1; }
           if grep -E ' T main$' symbols.txt; then
             echo '::error::libbinding.a contains an object that defines main()'
             exit 1

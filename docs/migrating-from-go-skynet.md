@@ -224,7 +224,7 @@ for `go build`:
 | `BUILD_TYPE=cublas` with `CGO_LDFLAGS="-lcublas -lcudart ..."` | `make BUILD_TYPE=cublas libbinding.a`, then `go build -tags cublas` (CUDA under `/usr/local/cuda`) |
 | `BUILD_TYPE=hipblas` with ROCm compilers and `CGO_LDFLAGS` | `make BUILD_TYPE=hipblas libbinding.a`, then `go build -tags hipblas` (ROCm 6.1+ under `/opt/rocm`) |
 | `BUILD_TYPE=openblas` or `blis` with `CGO_LDFLAGS` | `make BUILD_TYPE=openblas libbinding.a`, then `go build -tags openblas` (`blis` works the same way). Both also need `pkg-config`, which llama.cpp uses to find the BLAS headers, unless `CMAKE_ARGS` sets `-DBLAS_INCLUDE_DIRS` |
-| `BUILD_TYPE=clblas` (OpenCL through CLBlast) | Removed upstream, and `make` stops with an error. Use `BUILD_TYPE=vulkan` and `-tags vulkan`, which needs the Vulkan headers and loader, `glslc` and the SPIR-V headers |
+| `BUILD_TYPE=clblas` (OpenCL through CLBlast) | Removed upstream. Use `BUILD_TYPE=vulkan` and `-tags vulkan` with the Vulkan headers and loader, CMake 3.22.1+, and Python 3 |
 | `BUILD_TYPE=metal`, the Metal frameworks in `CGO_LDFLAGS`, and copying `ggml-metal.metal` | Metal is part of the default Apple build. `BUILD_TYPE=metal` still works, and there are no flags to pass and no `.metal` file to copy |
 
 Switching `BUILD_TYPE` rebuilds llama.cpp from scratch on its own. Run

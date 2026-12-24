@@ -36,7 +36,7 @@ LIBRARY_PATH=$PWD C_INCLUDE_PATH=$PWD go build -tags cublas ./...
 | `metal` | Apple Metal, the same build as the default there | none | macOS |
 | `cublas` | NVIDIA CUDA | `cublas` | the CUDA toolkit under `/usr/local/cuda` |
 | `hipblas` | AMD ROCm/HIP | `hipblas` | ROCm 6.1 or newer under `/opt/rocm` (`ROCM_HOME` and `GPU_TARGETS` override the Makefile's defaults) |
-| `vulkan` | Vulkan (NVIDIA, AMD, Intel) | `vulkan` | the Vulkan headers and loader, `glslc` and SPIRV-Headers (Ubuntu: `libvulkan-dev glslc spirv-headers`) |
+| `vulkan` | Vulkan (NVIDIA, AMD, Intel) | `vulkan` | Vulkan headers and loader, CMake 3.22.1+, and Python 3 to build Shaderc (Ubuntu: `libvulkan-dev python3`) |
 | `openblas` | CPU with OpenBLAS | `openblas` | OpenBLAS, and pkg-config to find its headers unless `CMAKE_ARGS` sets `-DBLAS_INCLUDE_DIRS` |
 | `blis` | CPU with BLIS | `blis` | BLIS, and pkg-config to find its headers unless `CMAKE_ARGS` sets `-DBLAS_INCLUDE_DIRS` |
 

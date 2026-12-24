@@ -174,9 +174,8 @@ ifeq ($(BUILD_TYPE),hipblas)
 endif
 
 ifeq ($(BUILD_TYPE),vulkan)
-	# Needs the Vulkan headers and loader, glslc and SPIRV-Headers
-	# (Debian/Ubuntu: libvulkan-dev glslc spirv-headers).
-	override CMAKE_ARGS+=-DGGML_VULKAN=ON
+	# Keep Shaderc in the static archive alongside the Vulkan backend.
+	override CMAKE_ARGS+=-DGGML_VULKAN=ON -DGGML_VULKAN_SHADERC_SHARED=OFF
 	GO_TAGS=vulkan
 endif
 
@@ -269,27 +268,29 @@ build/build_complete: build/.build_type
 	cd build && VERBOSE=1 cmake --build . --config Release --parallel $(JOBS)
 	touch build/build_complete
 
-binding.o: build/build_complete
+binding.o: binding.cpp binding.h build/build_complete
 	$(CXX) $(CXXFLAGS) -I./llama.cpp -I./llama.cpp/include -I./llama.cpp/common binding.cpp -o binding.o -c $(LDFLAGS)
 
-# Find all object files from cmake build and combine into static library
-# We use a counter to uniquely name files to avoid conflicts when files have the same basename
-# Two kinds of object are not part of llama.cpp and are skipped: CMake's
-# compiler-identification leftovers (CMakeFiles/<version>/CompilerId*; the
-# nvcc run keeps its objects, one with a main()), and the vulkan-shaders-gen
-# host tool, which the Vulkan build compiles to generate its shaders.
-# The old archive is removed first, because `ar rcs` would append to it.
+# Number the engine objects to keep duplicate basenames distinct. Exclude
+# compiler probes and the Vulkan host generator. For Vulkan, seed the archive
+# with Shaderc's combined library so the linker gets exactly its own members.
 libbinding.a: binding.o build/build_complete
 	@echo "Creating static library from cmake build objects..."
 	@rm -rf obj_temp && mkdir -p obj_temp
-	@counter=0; \
-	for f in $$(find build -name "*.o" -type f ! -path "*/CompilerId*" ! -path "*/vulkan-shaders-gen-prefix/*" | sort); do \
+	@set -e; counter=0; \
+	for f in $$(find build \( -path "*/CompilerId*" -o -path "*/ggml-vulkan/gen" \
+		-o -path "*/vulkan-shaders-gen-prefix" -o -path "build/vk-shaderc" \) -prune \
+		-o -name "*.o" -type f -print | sort); do \
 		counter=$$((counter + 1)); \
 		cp "$$f" "obj_temp/$${counter}_$$(basename $$f)"; \
 	done
 	@cp binding.o obj_temp/
-	@rm -f libbinding.a
-	ar rcs libbinding.a obj_temp/*.o
+ifeq ($(BUILD_TYPE),vulkan)
+	@config=$$(sed -n 's/^CMAKE_BUILD_TYPE:[^=]*=//p' build/CMakeCache.txt); \
+		cp "build/vk-shaderc/lib/$${config:-Release}/libshaderc_combined.a" obj_temp/libbinding.a
+endif
+	$(AR) rcs obj_temp/libbinding.a obj_temp/*.o
+	@mv obj_temp/libbinding.a libbinding.a
 	@rm -rf obj_temp
 
 clean:

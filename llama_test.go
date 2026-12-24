@@ -186,6 +186,12 @@ how much is 2+2?
 			Expect(info.ContextLength).To(BeNumerically(">", 0))
 			Expect(info.EmbeddingSize).To(BeNumerically(">", 0))
 			Expect(info.LayerCount).To(BeNumerically(">", 0))
+			swaLayers := model.SlidingWindowLayerCount()
+			Expect(swaLayers).To(BeNumerically(">=", 0))
+			Expect(swaLayers).To(BeNumerically("<=", info.LayerCount))
+			if info.SlidingWindow == 0 {
+				Expect(swaLayers).To(BeZero())
+			}
 			Expect(info.ModelSize).To(BeNumerically(">", 0))
 			Expect(info.ParamCount).To(BeNumerically(">", 0))
 			Expect(info.Description).ToNot(BeEmpty())
@@ -620,6 +626,7 @@ how much is 2+2?
 		It("names enum values without a model", func() {
 			// LLAMA_FTYPE_ALL_F32 == 0 is stable across every llama.cpp release.
 			Expect(FileTypeName(0)).ToNot(BeEmpty())
+			Expect(FileTypeName(143)).To(ContainSubstring("PTQ1_0"))
 			Expect(FlashAttnTypeName(-1)).To(Equal("auto"))
 			// The engine aborts on a value outside the enum, so the binding
 			// must answer for it.

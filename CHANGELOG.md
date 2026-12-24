@@ -14,6 +14,7 @@ than numbered, so entries are not yet grouped by release. Each one below is on
 
 ### Added
 
+- `SlidingWindowLayerCount` reports how many layers use sliding-window attention.
 - `QuantizeWithNativeParams` exposes the full llama.cpp quantization parameter
   struct to callers that configure the engine through C interop.
 - **Complete live llama.cpp function coverage.** The remaining live APIs are

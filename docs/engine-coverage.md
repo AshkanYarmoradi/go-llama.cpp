@@ -12,14 +12,14 @@ every pull request.
 The separate [API review gate](../CONTRIBUTING.md#reviewing-llamacpp-api-changes)
 blocks unreviewed changes to public declarations, including fields and enums.
 This coverage page measures function usage, not review approval or full Go exposure.
-Last regenerated against llama.cpp [`94be107`](https://github.com/ggml-org/llama.cpp/commit/94be107ac2f2069d8751950487fa7c117242111f), committed 2026-12-01.
+Last regenerated against llama.cpp [`7b923e6`](https://github.com/ggml-org/llama.cpp/commit/7b923e60af99239b876f33c192b736623ab573cf), committed 2026-12-16.
 
 |  |  |
 |---|---|
-| Functions declared with `LLAMA_API` | 240 |
+| Functions declared with `LLAMA_API` | 241 |
 | Marked `DEPRECATED` upstream | 5 |
-| **Live API surface** | **235** |
-| **Used by the binding** | **235** |
+| **Live API surface** | **236** |
+| **Used by the binding** | **236** |
 | Excluded on purpose | 0 |
 | Not wrapped yet | 0 |
 
@@ -68,7 +68,7 @@ wrapping a function that has a note, the script names the note so you can
 delete it.
 
 <details>
-<summary>The 235 live functions the binding uses</summary>
+<summary>The 236 live functions the binding uses</summary>
 
 ```text
 llama_adapter_get_alora_invocation_tokens
@@ -177,6 +177,7 @@ llama_model_n_head
 llama_model_n_head_kv
 llama_model_n_layer
 llama_model_n_layer_nextn
+llama_model_n_layer_swa
 llama_model_n_params
 llama_model_n_swa
 llama_model_quantize
