@@ -1164,6 +1164,12 @@ func (l *LLama) GetModelInfo() ModelInfo {
 	}
 }
 
+// SlidingWindowLayerCount returns the number of layers that use sliding-window
+// attention. GetModelInfo().SlidingWindow reports the window size in tokens.
+func (l *LLama) SlidingWindowLayerCount() int {
+	return int(C.get_model_n_layer_swa(l.state))
+}
+
 // VocabType identifies the tokenizer family a model's vocabulary uses.
 type VocabType int
 
@@ -2496,19 +2502,25 @@ func (l *LLama) TokenizeString(text string, opts ...PredictOption) (int32, []int
 // parseSpecial controls whether special-token markup in the text is parsed into
 // single tokens rather than treated as literal characters.
 func (l *LLama) Tokenize(text string, addSpecial, parseSpecial bool) []int32 {
+	if len(text) > math.MaxInt32 {
+		return nil
+	}
 	cText := C.CString(text)
 	defer C.free(unsafe.Pointer(cText))
 
 	// A token never spans fewer than one byte, so len(text) plus a small margin
 	// for added special tokens is a safe upper bound on the count. The negative
 	// return path below still handles any underestimate.
-	tokens := make([]int32, len(text)+8)
+	tokens := make([]int32, len(text)+min(8, math.MaxInt32-len(text)))
 	call := func() int {
 		return int(C.tokenize_text(l.state, cText, C.int(len(text)),
 			(*C.int)(unsafe.Pointer(&tokens[0])), C.int(len(tokens)),
 			C.bool(addSpecial), C.bool(parseSpecial)))
 	}
 	n := call()
+	if n == math.MinInt32 {
+		return nil
+	}
 	if n < 0 {
 		tokens = make([]int32, -n)
 		if n = call(); n < 0 {
@@ -2522,10 +2534,10 @@ func (l *LLama) Tokenize(text string, addSpecial, parseSpecial bool) []int32 {
 // drops leading BOS-style tokens; unparseSpecial renders special tokens as their
 // text form instead of an empty string.
 //
-// It returns "" if any token is outside the vocabulary,
-// [0, GetModelInfo().VocabSize), and for a model without a vocabulary.
+// It returns "" if a token is outside the vocabulary, the model has no
+// vocabulary, or the input or output exceeds the engine's size limit.
 func (l *LLama) Detokenize(tokens []int32, removeSpecial, unparseSpecial bool) string {
-	if len(tokens) == 0 {
+	if len(tokens) == 0 || len(tokens) > math.MaxInt32 {
 		return ""
 	}
 	return growNeg(func(buf []byte) int {
@@ -2533,7 +2545,7 @@ func (l *LLama) Detokenize(tokens []int32, removeSpecial, unparseSpecial bool) s
 			(*C.int)(unsafe.Pointer(&tokens[0])), C.int(len(tokens)),
 			(*C.char)(unsafe.Pointer(&buf[0])), C.int(len(buf)),
 			C.bool(removeSpecial), C.bool(unparseSpecial)))
-	}, len(tokens)*4+16)
+	}, int(min(int64(len(tokens))*4+16, math.MaxInt32)))
 }
 
 // TokenToPiece returns the text fragment a single token decodes to. When
@@ -2549,13 +2561,16 @@ func (l *LLama) TokenToPiece(token int32, special bool) string {
 
 // growNeg calls fn with a growing byte buffer following the llama.cpp tokenizer
 // contract: fn returns the number of bytes written, or the negative of the
-// required size when the buffer is too small. initial sizes the first attempt.
+// required size when the buffer is too small. INT32_MIN signals overflow.
 func growNeg(fn func(buf []byte) int, initial int) string {
 	if initial < 1 {
 		initial = 1
 	}
 	buf := make([]byte, initial)
 	n := fn(buf)
+	if n == math.MinInt32 {
+		return ""
+	}
 	if n < 0 {
 		buf = make([]byte, -n)
 		n = fn(buf)

@@ -227,7 +227,7 @@ flowchart TD
 | `metal` | Apple Metal | `GGML_METAL` | none | Xcode command line tools | 3.14+ | real-model tests, layers on the CPU |
 | `cublas` | NVIDIA CUDA | `GGML_CUDA` | `cublas` | CUDA toolkit under `/usr/local/cuda` | 3.18+ | compile and link, every PR (`ubuntu-cuda-build`) |
 | `hipblas` | AMD ROCm/HIP | `GGML_HIP` | `hipblas` | ROCm 6.1+ under `/opt/rocm` | 3.21+ | `go vet` only |
-| `vulkan` | Vulkan (NVIDIA, AMD, Intel) | `GGML_VULKAN` | `vulkan` | Vulkan headers and loader, `glslc`, SPIR-V headers | 3.19+ | compile and link, every PR (`ubuntu-vulkan-build`) |
+| `vulkan` | Vulkan (NVIDIA, AMD, Intel) | `GGML_VULKAN` | `vulkan` | Vulkan headers and loader, Python 3 to build Shaderc | 3.22.1+ | compile and link, every PR (`ubuntu-vulkan-build`) |
 | `openblas` | CPU + OpenBLAS | `GGML_BLAS` | `openblas` | OpenBLAS, `pkg-config` | 3.14+ | `go vet` only |
 | `blis` | CPU + BLIS | `GGML_BLAS` | `blis` | BLIS, `pkg-config` | 3.14+ | `go vet` only |
 | `clblas` | removed | | | | | |
@@ -271,8 +271,8 @@ Notes per backend:
   Radeon RX 7900 series. llama.cpp refuses ROCm older than 6.1. For ROCm
   outside `/opt/rocm`, pass `ROCM_HOME=/path/to/rocm` to `make`, and add its
   `-L` path through `CGO_LDFLAGS` as for CUDA.
-- **Vulkan.** The one vendor-neutral GPU backend. On Debian and Ubuntu:
-  `sudo apt-get install libvulkan-dev glslc spirv-headers`.
+- **Vulkan.** On Debian and Ubuntu, install `libvulkan-dev` and `python3`.
+  The build includes the Shaderc archive built from llama.cpp's pinned sources.
 - **Metal.** llama.cpp turns Metal on by default on Apple platforms and embeds
   its shader library in the binary, so nothing needs copying next to your
   program. `BUILD_TYPE=metal` builds the same thing and is kept for clarity.

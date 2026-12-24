@@ -18,8 +18,9 @@
       "decision": "baseline"
     },
     "enum llama_ftype": {
-      "declaration": "enum llama_ftype { LLAMA_FTYPE_ALL_F32 = 0 , LLAMA_FTYPE_MOSTLY_F16 = 1 , LLAMA_FTYPE_MOSTLY_Q4_0 = 2 , LLAMA_FTYPE_MOSTLY_Q4_1 = 3 , LLAMA_FTYPE_MOSTLY_Q8_0 = 7 , LLAMA_FTYPE_MOSTLY_Q5_0 = 8 , LLAMA_FTYPE_MOSTLY_Q5_1 = 9 , LLAMA_FTYPE_MOSTLY_Q2_K = 10 , LLAMA_FTYPE_MOSTLY_Q3_K_S = 11 , LLAMA_FTYPE_MOSTLY_Q3_K_M = 12 , LLAMA_FTYPE_MOSTLY_Q3_K_L = 13 , LLAMA_FTYPE_MOSTLY_Q4_K_S = 14 , LLAMA_FTYPE_MOSTLY_Q4_K_M = 15 , LLAMA_FTYPE_MOSTLY_Q5_K_S = 16 , LLAMA_FTYPE_MOSTLY_Q5_K_M = 17 , LLAMA_FTYPE_MOSTLY_Q6_K = 18 , LLAMA_FTYPE_MOSTLY_IQ2_XXS = 19 , LLAMA_FTYPE_MOSTLY_IQ2_XS = 20 , LLAMA_FTYPE_MOSTLY_Q2_K_S = 21 , LLAMA_FTYPE_MOSTLY_IQ3_XS = 22 , LLAMA_FTYPE_MOSTLY_IQ3_XXS = 23 , LLAMA_FTYPE_MOSTLY_IQ1_S = 24 , LLAMA_FTYPE_MOSTLY_IQ4_NL = 25 , LLAMA_FTYPE_MOSTLY_IQ3_S = 26 , LLAMA_FTYPE_MOSTLY_IQ3_M = 27 , LLAMA_FTYPE_MOSTLY_IQ2_S = 28 , LLAMA_FTYPE_MOSTLY_IQ2_M = 29 , LLAMA_FTYPE_MOSTLY_IQ4_XS = 30 , LLAMA_FTYPE_MOSTLY_IQ1_M = 31 , LLAMA_FTYPE_MOSTLY_BF16 = 32 , LLAMA_FTYPE_MOSTLY_TQ1_0 = 36 , LLAMA_FTYPE_MOSTLY_TQ2_0 = 37 , LLAMA_FTYPE_MOSTLY_MXFP4_MOE = 38 , LLAMA_FTYPE_MOSTLY_NVFP4 = 39 , LLAMA_FTYPE_MOSTLY_Q1_0 = 40 , LLAMA_FTYPE_MOSTLY_Q2_0 = 41 , LLAMA_FTYPE_MOSTLY_F8_E4M3 = 42 , LLAMA_FTYPE_GUESSED = 1024 , } ;",
-      "decision": "baseline"
+      "declaration": "enum llama_ftype { LLAMA_FTYPE_ALL_F32 = 0 , LLAMA_FTYPE_MOSTLY_F16 = 1 , LLAMA_FTYPE_MOSTLY_Q4_0 = 2 , LLAMA_FTYPE_MOSTLY_Q4_1 = 3 , LLAMA_FTYPE_MOSTLY_Q8_0 = 7 , LLAMA_FTYPE_MOSTLY_Q5_0 = 8 , LLAMA_FTYPE_MOSTLY_Q5_1 = 9 , LLAMA_FTYPE_MOSTLY_Q2_K = 10 , LLAMA_FTYPE_MOSTLY_Q3_K_S = 11 , LLAMA_FTYPE_MOSTLY_Q3_K_M = 12 , LLAMA_FTYPE_MOSTLY_Q3_K_L = 13 , LLAMA_FTYPE_MOSTLY_Q4_K_S = 14 , LLAMA_FTYPE_MOSTLY_Q4_K_M = 15 , LLAMA_FTYPE_MOSTLY_Q5_K_S = 16 , LLAMA_FTYPE_MOSTLY_Q5_K_M = 17 , LLAMA_FTYPE_MOSTLY_Q6_K = 18 , LLAMA_FTYPE_MOSTLY_IQ2_XXS = 19 , LLAMA_FTYPE_MOSTLY_IQ2_XS = 20 , LLAMA_FTYPE_MOSTLY_Q2_K_S = 21 , LLAMA_FTYPE_MOSTLY_IQ3_XS = 22 , LLAMA_FTYPE_MOSTLY_IQ3_XXS = 23 , LLAMA_FTYPE_MOSTLY_IQ1_S = 24 , LLAMA_FTYPE_MOSTLY_IQ4_NL = 25 , LLAMA_FTYPE_MOSTLY_IQ3_S = 26 , LLAMA_FTYPE_MOSTLY_IQ3_M = 27 , LLAMA_FTYPE_MOSTLY_IQ2_S = 28 , LLAMA_FTYPE_MOSTLY_IQ2_M = 29 , LLAMA_FTYPE_MOSTLY_IQ4_XS = 30 , LLAMA_FTYPE_MOSTLY_IQ1_M = 31 , LLAMA_FTYPE_MOSTLY_BF16 = 32 , LLAMA_FTYPE_MOSTLY_TQ1_0 = 36 , LLAMA_FTYPE_MOSTLY_TQ2_0 = 37 , LLAMA_FTYPE_MOSTLY_MXFP4_MOE = 38 , LLAMA_FTYPE_MOSTLY_NVFP4 = 39 , LLAMA_FTYPE_MOSTLY_Q1_0 = 40 , LLAMA_FTYPE_MOSTLY_Q2_0 = 41 , LLAMA_FTYPE_MOSTLY_F8_E4M3 = 42 , LLAMA_FTYPE_MOSTLY_PTQ1_0 = 143 , LLAMA_FTYPE_GUESSED = 1024 , } ;",
+      "decision": "supported",
+      "reason": "FileTypeName and the existing Quantize options forward the new PTQ1_0 file type to llama.cpp."
     },
     "enum llama_lazy_mode": {
       "declaration": "enum llama_lazy_mode { LLAMA_LAZY_MODE_OFF = 0 , LLAMA_LAZY_MODE_AUTO = 1 , LLAMA_LAZY_MODE_ON = 2 , } ;",
@@ -549,6 +550,11 @@
     "function llama_model_n_layer_nextn": {
       "declaration": "LLAMA_API int32_t llama_model_n_layer_nextn ( const struct llama_model * model ) ;",
       "decision": "baseline"
+    },
+    "function llama_model_n_layer_swa": {
+      "declaration": "LLAMA_API int32_t llama_model_n_layer_swa ( const struct llama_model * model ) ;",
+      "decision": "supported",
+      "reason": "SlidingWindowLayerCount returns the engine layer count. GetModelInfo().SlidingWindow still reports the window size in tokens."
     },
     "function llama_model_n_params": {
       "declaration": "LLAMA_API uint64_t llama_model_n_params ( const struct llama_model * model ) ;",

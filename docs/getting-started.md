@@ -434,7 +434,7 @@ your program, with the Go build tag of the same name:
 | Apple Silicon | `make libbinding.a`; `BUILD_TYPE=metal` builds the same | no tag | Xcode command line tools |
 | NVIDIA | `make BUILD_TYPE=cublas libbinding.a` | `-tags cublas` | CUDA toolkit under `/usr/local/cuda`, CMake 3.18+ |
 | AMD | `make BUILD_TYPE=hipblas libbinding.a` | `-tags hipblas` | ROCm 6.1+ under `/opt/rocm`, CMake 3.21+ |
-| NVIDIA, AMD or Intel through Vulkan | `make BUILD_TYPE=vulkan libbinding.a` | `-tags vulkan` | Vulkan headers and loader, `glslc` and SPIRV-Headers (Ubuntu: `libvulkan-dev glslc spirv-headers`), CMake 3.19+ |
+| NVIDIA, AMD or Intel through Vulkan | `make BUILD_TYPE=vulkan libbinding.a` | `-tags vulkan` | Vulkan headers and loader, CMake 3.22.1+, and Python 3 to build Shaderc (Ubuntu: `libvulkan-dev python3`) |
 | CPU with OpenBLAS | `make BUILD_TYPE=openblas libbinding.a` | `-tags openblas` | OpenBLAS development files and `pkg-config` |
 | CPU with BLIS | `make BUILD_TYPE=blis libbinding.a` | `-tags blis` | BLIS development files and `pkg-config` |
 

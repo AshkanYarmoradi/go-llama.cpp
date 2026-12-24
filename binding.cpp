@@ -1617,6 +1617,11 @@ int get_model_n_layer(void* state_ptr) {
     return llama_model_n_layer(state->model);
 }
 
+int get_model_n_layer_swa(void* state_ptr) {
+    llama_binding_state* state = (llama_binding_state*) state_ptr;
+    return llama_model_n_layer_swa(state->model);
+}
+
 long long get_model_size(void* state_ptr) {
     llama_binding_state* state = (llama_binding_state*) state_ptr;
     return (long long)llama_model_size(state->model);

@@ -337,7 +337,7 @@ flowchart TD
 | CPU only on macOS | `make clean`, then `make CMAKE_ARGS=-DGGML_METAL=OFF libbinding.a` | | none | full suite |
 | NVIDIA CUDA | `make BUILD_TYPE=cublas libbinding.a` | the CUDA toolkit; the tag links from `/usr/local/cuda` | `cublas` | compile and link |
 | AMD ROCm | `make BUILD_TYPE=hipblas libbinding.a` | ROCm 6.1 or newer under `/opt/rocm` (set `ROCM_HOME` for another place); `GPU_TARGETS` picks the GPU architectures | `hipblas` | `go vet` only |
-| Vulkan (NVIDIA, AMD, Intel) | `make BUILD_TYPE=vulkan libbinding.a` | the Vulkan headers and loader, `glslc` and SPIRV-Headers (Ubuntu: `libvulkan-dev glslc spirv-headers`) | `vulkan` | compile and link |
+| Vulkan (NVIDIA, AMD, Intel) | `make BUILD_TYPE=vulkan libbinding.a` | Vulkan headers and loader, CMake 3.22.1+, and Python 3 to build Shaderc (Ubuntu: `libvulkan-dev python3`) | `vulkan` | compile and link |
 | CPU + OpenBLAS | `make BUILD_TYPE=openblas libbinding.a` | OpenBLAS, and `pkg-config` to find its headers | `openblas` | `go vet` only |
 | CPU + BLIS | `make BUILD_TYPE=blis libbinding.a` | BLIS, and `pkg-config` to find its headers | `blis` | `go vet` only |
 
