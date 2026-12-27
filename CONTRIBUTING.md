@@ -417,3 +417,22 @@ If your PR closes engine API gaps, list the `llama_*` functions it newly covers
 in the description. That is how the coverage story stays legible. Then run
 `./scripts/engine-coverage.sh --write` and commit the regenerated
 `docs/engine-coverage.md`; Lint warns when the page is out of date.
+
+### CodeRabbit reviews
+
+CodeRabbit reviews new PRs on every branch, including drafts. Check the
+walkthrough and inline comments alongside the Go, C++ and model test results.
+The [review configuration](.coderabbit.yaml) covers the bindings, engine
+updates, examples and CI.
+
+After pushing changes, comment `@coderabbitai full review` when the PR is
+ready. Automatic incremental reviews are off to reserve free capacity for
+full reviews. If a review hits the quota, wait for the reset time in the
+bot's comment and request a full review.
+
+The [full review check](.github/workflows/coderabbit.yml) on `main` requires
+a successful CodeRabbit check and a bot review covering the PR range through
+the latest commit. Missing, skipped, neutral and incremental-only reviews
+block merging. This also applies to automated submodule updates. If the job
+times out, re-run it after the review finishes. If the bot changes its range
+format, a maintainer needs to verify the review and update the check.
