@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+reviews:
+  profile: assertive
+  high_level_summary_in_walkthrough: true
+  review_details: true
+  # The required GitHub workflow verifies the commit range in the review.
+  review_info: true
+  # GitHub requires the app's check. Report review errors as failures.
+  review_progress: true
+  fail_commit_status: true
+  auto_approvals:
+    enabled: false
+    allow_author_approval: false
+  auto_review:
+    enabled: true
+    drafts: true
+    base_branches:
+      - ".*"
+    # Reserve limited review capacity for full reviews after a push.
+    auto_incremental_review: false
+  slop_detection:
+    include_all_authors: true
+  pre_merge_checks:
+    custom_checks:
+      - name: Public Go API documentation
+        mode: warning
+        instructions: |
+          For each new exported Go type, function, or method in library code,
+          check for a Go doc comment starting with its name. List missing or
+          mismatched comments. Skip generated code, tests, and main packages.
+          Pass when there are no applicable declarations or all are documented.
+      - name: Regression coverage
+        mode: warning
+        instructions: |
+          For each changed observable behavior, identify a test that asserts it.
+          Flag missing success or error cases and name the behavior left untested.
+          Pass if existing or new tests cover the change, or behavior is unchanged.
+      - name: Compatibility and upgrades
+        mode: warning
+        instructions: |
+          Compare public Go signatures, options, defaults, and the C binding
+          declarations against the base branch. Flag breaking changes without
+          an upgrade path. Check deprecations against the README and migration
+          guide. Pass if contracts are unchanged or migrations are documented
+          and covered by tests.
+  path_instructions:
+    - path: "**/*"
+      instructions: |
+        Review every changed file for syntax, types, broken references, logic
+        errors, boundary conditions, maintainability, and unnecessary complexity.
+        Follow CONTRIBUTING.md and SECURITY.md. Explain the impact and
+        suggest a concrete fix for each finding. Distinguish observed CI failures
+        from concerns inferred by reading the diff.
+    - path: "**/*.go"
+      instructions: |
+        Check idiomatic Go, error wrapping, nil handling, context cancellation,
+        resource cleanup, data races, goroutine lifetimes, and avoidable work
+        on hot paths. Preserve public interfaces and typed error contracts.
+        Check cgo pointer lifetimes, nil and empty slices, integer conversions,
+        callback reentrancy, and model cleanup. Flag logging of prompts or
+        generated text without the caller's consent.
+    - path: "**/*.{h,cpp}"
+      instructions: |
+        Compare binding.h declarations with binding.cpp and their Go callers.
+        Check ownership, buffer sizes and return conventions, mirrored enums,
+        exception handling at the C boundary, and validation before engine
+        calls that can abort. Verify locks are released before Go callbacks.
+    - path: "llama.cpp"
+      instructions: |
+        For engine updates, check the API review decisions in
+        scripts/api-review/reviewed.json, wrapper coverage, and changes to
+        build flags. Identify missing tests for changed engine behavior.
+    - path: "Makefile"
+      instructions: |
+        Check BUILD_TYPE, CMake backend options, Go tags and link flags
+        together. Flag stale build artifacts when switching backends.
+    - path: "**/*_test.go"
+      instructions: |
+        Check that assertions can fail for the intended regression. Look for
+        new Ginkgo contexts, isolation between model tests, cleanup on failure,
+        boundary cases, and appropriate GPU labels for hardware-only tests.
+    - path: "**/*.{md,mdx}"
+      instructions: |
+        Check examples against actual public APIs, commands, defaults, and
+        supported versions. Check relative links and setup steps.
+    - path: "{.github/scripts/**/*.cjs,scripts/**/*.sh}"
+      instructions: |
+        Check exit statuses, quoting, platform assumptions, error reporting,
+        and how CI handles missing data and partial command output.
+    - path: ".github/workflows/*.{yml,yaml}"
+      instructions: |
+        Check token permissions, handling of untrusted pull request input,
+        and whether fork code can access secrets or publish releases.
+
+knowledge_base:
+  automatic_linking_mode: disabled

@@ -1,0 +1,30 @@
+name: Verify CodeRabbit review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+  # A manual full review after a quota reset can unblock the same commit.
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  checks: read
+  contents: read
+  pull-requests: read
+
+jobs:
+  review:
+    name: CodeRabbit full review
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - name: Test full-review detection
+        run: node --test .github/scripts/coderabbit-review.test.cjs
+      - name: Verify the app result and the reviewed commit range
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/scripts/coderabbit-review.cjs
